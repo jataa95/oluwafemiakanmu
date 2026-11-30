@@ -1,0 +1,62 @@
+import { Reveal } from "./Reveal";
+import { Plus } from "./icons";
+
+const faqs = [
+  {
+    q: "Are these original paintings?",
+    a: "Yes. Every work listed is an original, one-of-one painting on canvas, hand-painted and signed by Oluwafemi Akanmu.",
+  },
+  {
+    q: "How do I find out the price?",
+    a: "Use the inquiry form and choose the work you’re interested in. You’ll receive the price, current availability, additional photos and a shipping quote for your location.",
+  },
+  {
+    q: "Do you ship internationally?",
+    a: "Yes, works ship worldwide. Canvases are carefully rolled and protected inside a sturdy tube, which keeps them safe and makes shipping more affordable.",
+  },
+  {
+    q: "Will the painting arrive stretched or framed?",
+    a: "Works ship rolled, ready to be stretched and framed by a local framer. If you’d prefer a stretched or framed piece, mention it in your inquiry and we’ll discuss options.",
+  },
+  {
+    q: "Do you accept commissions?",
+    a: "Select commissions are welcome, from personal portraits to pieces for homes, offices and hospitality spaces. Share your idea, preferred size and timeline in the form.",
+  },
+  {
+    q: "Can galleries, curators or press get in touch?",
+    a: "Absolutely. Choose “Exhibition / gallery” or “Press / collaboration” in the form and include any relevant details.",
+  },
+];
+
+export function Faq() {
+  return (
+    <section id="faq" className="py-24 sm:py-32">
+      <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+        <Reveal>
+          <p className="eyebrow text-ember">Questions</p>
+          <h2 className="mt-4 font-display text-[clamp(2.6rem,5vw,4.2rem)] leading-[0.95]">
+            Good to <em className="text-brush">know</em>
+          </h2>
+          <p className="mt-6 max-w-sm text-canvas/65">
+            Can’t find your answer? Send a message and you’ll get a personal reply.
+          </p>
+          <a href="#inquire" className="btn-ghost mt-8 text-canvas">Ask a question</a>
+        </Reveal>
+
+        <Reveal delay={100} className="divide-y divide-white/10 border-y border-white/10">
+          {faqs.map((f) => (
+            <details key={f.q} className="group py-6">
+              <summary className="flex cursor-pointer items-center justify-between gap-6 text-left text-lg font-semibold">
+                {f.q}
+                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-white/15 transition duration-300 group-open:rotate-45 group-open:bg-brush group-open:border-transparent">
+                  <Plus width={16} height={16} />
+                </span>
+              </summary>
+              <p className="mt-4 max-w-2xl leading-relaxed text-canvas/70">{f.a}</p>
+            </details>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
