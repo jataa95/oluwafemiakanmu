@@ -9,7 +9,7 @@ export function ArtworkCard({ work, compact = false }: { work: Artwork; compact?
   const hover = work.views[1];
   const price = formatPrice(work);
   return (
-    <Link href={workHref(work.slug)} className="group block" aria-label={`${work.title}, view details`}>
+    <Link href={workHref(work.slug)} scroll={false} className="group block" aria-label={`${work.title}, view details`}>
       <div className="relative overflow-hidden rounded-sm bg-canvas-2 shadow-[0_30px_60px_-30px_rgba(13,21,29,0.55)]">
         <div className="relative aspect-[4/5]">
           <Image

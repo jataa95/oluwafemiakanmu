@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtworkCard } from "@/components/ArtworkCard";
 import { ArtworkViewer } from "@/components/ArtworkViewer";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "@/components/icons";
 import { site } from "@/content/site";
 import { formatPrice, formatSize, series, statusLabel, works } from "@/content/works";
@@ -78,6 +79,7 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
 
   return (
     <>
+      <ScrollToTop id={work.slug} focusId="work-title" />
       <section className="pb-20 pt-28 sm:pt-32">
         <div className="container-x">
           <nav aria-label="Breadcrumb" className="mb-8 flex items-center justify-between gap-4 text-sm text-canvas/55">
@@ -87,21 +89,21 @@ export default async function WorkPage(props: PageProps<"/works/[slug]">) {
               <li className="truncate text-canvas/80" aria-current="page">{work.title}</li>
             </ol>
             <div className="flex shrink-0 gap-2">
-              <Link href={workHref(prev.slug)} aria-label={`Previous: ${prev.title}`} className="grid size-10 place-items-center rounded-full border border-white/15 transition hover:bg-white/10">
+              <Link href={workHref(prev.slug)} scroll={false} aria-label={`Previous: ${prev.title}`} className="grid size-10 place-items-center rounded-full border border-white/15 transition hover:bg-white/10">
                 <ChevronLeft />
               </Link>
-              <Link href={workHref(next.slug)} aria-label={`Next: ${next.title}`} className="grid size-10 place-items-center rounded-full border border-white/15 transition hover:bg-white/10">
+              <Link href={workHref(next.slug)} scroll={false} aria-label={`Next: ${next.title}`} className="grid size-10 place-items-center rounded-full border border-white/15 transition hover:bg-white/10">
                 <ChevronRight />
               </Link>
             </div>
           </nav>
 
           <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-            <ArtworkViewer views={work.views} title={work.title} />
+            <ArtworkViewer key={work.slug} views={work.views} title={work.title} />
 
             <div className="lg:sticky lg:top-28 lg:self-start">
               <p className="eyebrow text-sky-bright">{series[work.series].title}</p>
-              <h1 className="mt-3 font-display text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[0.98]">{work.title}</h1>
+              <h1 id="work-title" tabIndex={-1} className="mt-3 font-display outline-none text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[0.98]">{work.title}</h1>
               <p className="mt-2 font-display text-lg italic text-canvas/60">{site.name}, {site.country}</p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
