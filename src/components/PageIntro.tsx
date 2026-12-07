@@ -18,6 +18,7 @@ export function PageIntro({
   const light = tone === "light";
   return (
     <section
+      data-tone={tone}
       className={`relative isolate overflow-hidden pb-14 pt-36 sm:pb-20 sm:pt-44 ${
         light ? "bg-canvas text-ink" : "grain"
       }`}

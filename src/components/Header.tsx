@@ -9,16 +9,22 @@ import { Close, Menu } from "./icons";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  // True when the page opens on a light (cream) section, so the transparent header needs dark text
+  const [lightTop, setLightTop] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      setLightTop(!!document.querySelector('main > [data-tone="light"]:first-child'));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
+  const onLight = lightTop && !scrolled && !open;
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -31,8 +37,8 @@ export function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled || open
-          ? "border-b border-white/8 bg-ink/80 py-3 backdrop-blur-xl"
-          : "border-b border-transparent py-5"
+          ? "border-b border-white/8 bg-ink/80 py-3 text-canvas backdrop-blur-xl"
+          : `border-b border-transparent py-5 ${onLight ? "text-ink" : "text-canvas"}`
       }`}
     >
       <div className="container-x flex items-center justify-between gap-6">
@@ -46,10 +52,10 @@ export function Header() {
               key={n.href}
               href={n.href}
               aria-current={isActive(n.href) ? "page" : undefined}
-              className={`relative text-sm font-medium transition hover:text-canvas ${
+              className={`relative text-sm font-medium transition hover:opacity-100 ${
                 isActive(n.href)
-                  ? "text-canvas after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-brush"
-                  : "text-canvas/70"
+                  ? "after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-brush"
+                  : "opacity-70"
               }`}
             >
               {n.label}
@@ -63,7 +69,9 @@ export function Header() {
           </Link>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-white/15 lg:hidden"
+            className={`grid size-11 place-items-center rounded-full border lg:hidden ${
+              onLight ? "border-ink/20" : "border-white/15"
+            }`}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
