@@ -4,9 +4,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    // Next.js 16 requires an explicit allowlist of qualities.
+    // Serve the original files and skip the Image Optimization API (and Vercel's
+    // optimiser): images are pre-sized and compressed in src/assets instead.
+    unoptimized: true,
+    // Still required by Next.js 16 for the `quality` prop to type-check.
     qualities: [75, 85],
-    formats: ["image/avif", "image/webp"],
   },
   turbopack: {
     rules: {
