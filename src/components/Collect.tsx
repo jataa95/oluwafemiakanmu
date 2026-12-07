@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { PageIntro } from "./PageIntro";
 import { Reveal } from "./Reveal";
 import { Brush, Mail, Signature, Truck } from "./icons";
 import tube from "@/assets/works/shipping-tube.jpg";
@@ -29,30 +28,25 @@ const steps = [
 ];
 
 export function Collect({ asPage = false }: { asPage?: boolean }) {
+  const Heading = asPage ? "h1" : "h2";
   return (
-    <>
-      {asPage && (
-        <PageIntro eyebrow="Collecting, made simple" title={<>From the studio <em className="text-brush">to your wall.</em></>}>
-          Collecting original art should feel personal, not complicated. Here is exactly what
-          happens after you reach out.
-        </PageIntro>
-      )}
-    <section id="collect" className="relative bg-canvas py-24 text-ink sm:py-32">
+    <section
+      id="collect"
+      className={`relative bg-canvas text-ink ${asPage ? "pb-24 pt-36 sm:pb-32 sm:pt-44" : "py-24 sm:py-32"}`}
+    >
       <div className="container-x">
-        {!asPage && (
-          <Reveal className="mb-16 max-w-3xl">
-            <p className="eyebrow text-berry">Collecting, made simple</p>
-            <h2 className="mt-4 font-display text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.95]">
-              From the studio <em>to your wall.</em>
-            </h2>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
-              Collecting original art should feel personal, not complicated. Here is exactly what
-              happens after you reach out.
-            </p>
-          </Reveal>
-        )}
+        <Reveal className="max-w-3xl">
+          <p className="eyebrow text-berry">Collecting, made simple</p>
+          <Heading className="mt-4 font-display text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.95]">
+            From the studio <em>to your wall.</em>
+          </Heading>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
+            Collecting original art should feel personal, not complicated. Here is exactly what
+            happens after you reach out.
+          </p>
+        </Reveal>
 
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+        <div className="mt-16 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-start">
           <ol className="grid gap-px overflow-hidden rounded-sm bg-ink/10 sm:grid-cols-2">
             {steps.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 80} className="bg-canvas p-7 sm:p-8">
@@ -93,6 +87,5 @@ export function Collect({ asPage = false }: { asPage?: boolean }) {
         </div>
       </div>
     </section>
-    </>
   );
 }
