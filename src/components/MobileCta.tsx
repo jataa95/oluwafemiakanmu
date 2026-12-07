@@ -1,17 +1,17 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 /** A thumb-friendly call to action that appears on small screens after the hero. */
 export function MobileCta() {
-  const [show, setShow] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  // Artwork pages have their own inquire button; the contact page is the destination
+  const show = scrolled && pathname !== "/contact" && !pathname.startsWith("/works/");
   useEffect(() => {
-    const on = () => {
-      const inquire = document.getElementById("inquire");
-      const pastHero = window.scrollY > window.innerHeight * 0.8;
-      const atForm = inquire ? inquire.getBoundingClientRect().top < window.innerHeight * 0.9 : false;
-      setShow(pastHero && !atForm);
-    };
+    const on = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -25,7 +25,7 @@ export function MobileCta() {
     >
       <div className="flex items-center gap-2 rounded-full border border-white/10 bg-ink/85 p-1.5 pl-5 shadow-2xl backdrop-blur-xl">
         <span className="flex-1 text-sm text-canvas/80">Originals available</span>
-        <a href="#inquire" className="btn-primary !px-5 !py-3">Inquire</a>
+        <Link href="/contact" className="btn-primary !px-5 !py-3">Inquire</Link>
       </div>
     </div>
   );

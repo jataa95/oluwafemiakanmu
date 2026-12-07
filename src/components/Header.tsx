@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav } from "@/content/site";
 import { Logo } from "./Logo";
@@ -8,6 +10,8 @@ import { Close, Menu } from "./icons";
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,26 +36,31 @@ export function Header() {
       }`}
     >
       <div className="container-x flex items-center justify-between gap-6">
-        <a href="#top" aria-label="Oluwafemi Akanmu, back to top" onClick={() => setOpen(false)}>
+        <Link href="/" aria-label="Oluwafemi Akanmu, home" onClick={() => setOpen(false)}>
           <Logo />
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
           {nav.map((n) => (
-            <a
+            <Link
               key={n.href}
               href={n.href}
-              className="text-sm font-medium text-canvas/75 transition hover:text-canvas"
+              aria-current={isActive(n.href) ? "page" : undefined}
+              className={`relative text-sm font-medium transition hover:text-canvas ${
+                isActive(n.href)
+                  ? "text-canvas after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-brush"
+                  : "text-canvas/70"
+              }`}
             >
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
-          <a href="#inquire" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
+          <Link href="/contact" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
             Inquire to collect
-          </a>
+          </Link>
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full border border-white/15 lg:hidden"
@@ -71,21 +80,31 @@ export function Header() {
         className="container-x h-[calc(100dvh-4.5rem)] overflow-y-auto pb-10 pt-8 lg:hidden"
       >
         <nav aria-label="Mobile" className="flex flex-col">
+          <Link
+            href="/"
+            onClick={() => setOpen(false)}
+            className="animate-fade-up border-b border-white/10 py-5 font-display text-4xl"
+          >
+            Home
+          </Link>
           {nav.map((n, i) => (
-            <a
+            <Link
               key={n.href}
               href={n.href}
               onClick={() => setOpen(false)}
-              className="animate-fade-up border-b border-white/10 py-5 font-display text-4xl"
-              style={{ animationDelay: `${i * 60}ms` }}
+              aria-current={isActive(n.href) ? "page" : undefined}
+              className={`animate-fade-up border-b border-white/10 py-5 font-display text-4xl ${
+                isActive(n.href) ? "text-brush" : ""
+              }`}
+              style={{ animationDelay: `${(i + 1) * 60}ms` }}
             >
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
-        <a href="#inquire" onClick={() => setOpen(false)} className="btn-primary mt-10 w-full">
+        <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary mt-10 w-full">
           Inquire to collect
-        </a>
+        </Link>
       </div>
     </header>
   );

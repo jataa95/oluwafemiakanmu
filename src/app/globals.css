@@ -86,39 +86,114 @@ body {
   }
 }
 @utility btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border-radius: 999px;
-  padding: 0.875rem 1.5rem;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  gap: 0.65rem;
+  border-radius: 0.375rem;
+  padding: 1rem 1.6rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   transition-property: transform, box-shadow, background-position, background-color, border-color, color;
-  transition-duration: 300ms;
+  transition-duration: 450ms;
   transition-timing-function: var(--ease-out-expo);
+  & svg {
+    transition: transform 450ms var(--ease-out-expo);
+  }
+  &:hover svg:last-child {
+    transform: translateX(3px);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sky-bright);
+    outline-offset: 3px;
+  }
 }
+/* Brush-gradient fill with a light sheen that sweeps across on hover */
 @utility btn-primary {
   @apply btn;
   color: #fff;
   background-image: var(--brush);
-  background-size: 160% 100%;
+  background-size: 180% 100%;
   background-position: 0% 50%;
-  box-shadow: 0 10px 30px -10px rgba(238, 104, 51, 0.7);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 12px 30px -14px rgba(238, 104, 51, 0.8);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+    transform: translateX(-110%);
+    transition: transform 900ms var(--ease-out-expo);
+  }
   &:hover {
     transform: translateY(-2px);
     background-position: 100% 50%;
-    box-shadow: 0 18px 40px -12px rgba(194, 40, 90, 0.75);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.25) inset,
+      0 20px 40px -14px rgba(194, 40, 90, 0.8);
+  }
+  &:hover::before {
+    transform: translateX(110%);
   }
 }
+/* Outline button; a brush stroke paints in along the bottom edge on hover */
 @utility btn-ghost {
   @apply btn;
-  border: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+  border: 1px solid color-mix(in oklab, currentColor 28%, transparent);
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-image: var(--brush);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 500ms var(--ease-out-expo);
+  }
   &:hover {
-    border-color: color-mix(in oklab, currentColor 60%, transparent);
-    background-color: color-mix(in oklab, currentColor 6%, transparent);
+    border-color: color-mix(in oklab, currentColor 55%, transparent);
+    background-color: color-mix(in oklab, currentColor 7%, transparent);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
+/* Solid ink button for light (canvas) sections */
+@utility btn-dark {
+  @apply btn;
+  color: var(--canvas);
+  background-color: var(--ink);
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background-image: var(--brush);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 500ms var(--ease-out-expo);
+  }
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -16px rgba(13, 21, 29, 0.7);
+  }
+  &:hover::after {
+    transform: scaleX(1);
   }
 }
 /* A painted underline, like a brush stroke */

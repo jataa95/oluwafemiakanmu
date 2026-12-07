@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { inquireHref, workHref } from "@/lib/links";
 import { works } from "@/content/works";
 import { site } from "@/content/site";
 import { MarkPattern } from "./MarkPattern";
@@ -22,6 +24,10 @@ export function Hero() {
         <div className="absolute -right-32 top-1/3 size-[34rem] rounded-full bg-ember/20 blur-[120px]" />
         <div className="absolute bottom-0 left-1/3 size-[28rem] rounded-full bg-berry/20 blur-[120px]" />
         <MarkPattern className="absolute inset-0 text-white opacity-[0.035]" seed={11} />
+        {/* dark overlay: deepens the background so the copy and canvases stand out */}
+        <div className="absolute inset-0 bg-ink/55" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_45%,transparent_0%,rgba(13,21,29,0.55)_70%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
       </div>
 
       <div className="container-x grid items-center gap-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
@@ -52,12 +58,12 @@ export function Hero() {
             className="animate-fade-up mt-10 flex flex-col gap-3 sm:flex-row"
             style={{ animationDelay: "240ms" }}
           >
-            <a href="#works" className="btn-primary">
+            <Link href="/works" className="btn-primary">
               Explore available works <ArrowRight />
-            </a>
-            <a href="#inquire" className="btn-ghost text-canvas">
+            </Link>
+            <Link href={inquireHref()} className="btn-ghost text-canvas">
               Inquire to collect
-            </a>
+            </Link>
           </div>
 
           <ul
@@ -79,29 +85,29 @@ export function Hero() {
 
         {/* Canvas composition */}
         <div className="relative mx-auto aspect-[5/6] w-full max-w-[34rem]">
-          <a
-            href={`#${left.slug}`}
+          <Link
+            href={workHref(left.slug)}
             className="animate-float absolute left-0 top-[8%] w-[46%] [--r:-7deg]"
             style={{ animationDelay: "-2s" }}
             aria-label={left.title}
           >
             <Canvas src={left.views[0].src} alt={left.views[0].alt} sizes="(min-width:1024px) 16rem, 45vw" />
-          </a>
-          <a
-            href={`#${right.slug}`}
+          </Link>
+          <Link
+            href={workHref(right.slug)}
             className="animate-float absolute right-0 top-[4%] w-[46%] [--r:6deg]"
             style={{ animationDelay: "-4s" }}
             aria-label={right.title}
           >
             <Canvas src={right.views[0].src} alt={right.views[0].alt} sizes="(min-width:1024px) 16rem, 45vw" />
-          </a>
-          <a
-            href={`#${front.slug}`}
+          </Link>
+          <Link
+            href={workHref(front.slug)}
             className="animate-float absolute bottom-0 left-1/2 z-10 w-[58%] -translate-x-1/2 [--r:0deg]"
             aria-label={front.title}
           >
             <Canvas src={front.views[0].src} alt={front.views[0].alt} sizes="(min-width:1024px) 20rem, 58vw" preload />
-          </a>
+          </Link>
           <p className="absolute -bottom-10 left-1/2 w-max -translate-x-1/2 text-xs tracking-wide text-canvas/50">
             <em className="font-display text-sm not-italic text-canvas/80">The Beauty of Unspoken Things</em>{" "}
             · 2026

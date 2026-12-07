@@ -8,7 +8,7 @@ const steps = [
   {
     icon: Mail,
     title: "Inquire",
-    body: "Tell us which work you love, or what you’d like commissioned. You’ll receive pricing, availability and extra photos.",
+    body: "Tell us which work you love, or what you’d like commissioned. You’ll get availability, extra photos and a shipping quote. Prefer instant checkout? Buy on Saatchi Art.",
   },
   {
     icon: Signature,
@@ -27,15 +27,19 @@ const steps = [
   },
 ];
 
-export function Collect() {
+export function Collect({ asPage = false }: { asPage?: boolean }) {
+  const Heading = asPage ? "h1" : "h2";
   return (
-    <section id="collect" className="relative bg-canvas py-24 text-ink sm:py-32">
+    <section
+      id="collect"
+      className={`relative bg-canvas text-ink ${asPage ? "pb-24 pt-36 sm:pb-32 sm:pt-44" : "py-24 sm:py-32"}`}
+    >
       <div className="container-x">
         <Reveal className="max-w-3xl">
           <p className="eyebrow text-berry">Collecting, made simple</p>
-          <h2 className="mt-4 font-display text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.95]">
+          <Heading className="mt-4 font-display text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.95]">
             From the studio <em>to your wall.</em>
-          </h2>
+          </Heading>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
             Collecting original art should feel personal, not complicated. Here is exactly what
             happens after you reach out.

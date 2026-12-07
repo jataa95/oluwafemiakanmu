@@ -24,8 +24,22 @@ Open http://localhost:3000.
 | Section copy | `src/components/*` |
 
 To add a work: drop the images into `src/assets/works/`, import them at the top of
-`works.ts`, and add an entry to the `works` array. It appears in the gallery, lightbox,
-inquiry dropdown and structured data automatically.
+`works.ts`, and add an entry to the `works` array. It gets its own page at
+`/works/<slug>` and appears in the gallery, inquiry dropdown, sitemap and structured data
+automatically. To change the four works featured on the homepage, edit the `slugs` list in
+`src/components/HomeSections.tsx`.
+
+## Pages
+
+| Route | Content |
+| --- | --- |
+| `/` | Hero, featured works, series entry points, artist intro, call to action |
+| `/works` | Full filterable catalogue |
+| `/works/[slug]` | One page per artwork: views, price, details, inquire / buy, more works |
+| `/series` | The Beauty of Unspoken Things, mark language, The Embrace, Kinship & Identity |
+| `/about` | Biography, statement, education, exhibitions |
+| `/collect` | How collecting works, FAQ |
+| `/contact` | Inquiry form; `?topic=<artwork-slug>` or `?topic=commission` prefills it |
 
 ## Inquiry form & collector list
 

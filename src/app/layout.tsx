@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
-import { works } from "@/content/works";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { MobileCta } from "@/components/MobileCta";
 
 const display = Instrument_Serif({
   variable: "--font-instrument",
@@ -80,30 +82,6 @@ const jsonLd = {
       alumniOf: "Emmanuel Alayande College of Education",
       knowsAbout: ["Contemporary African art", "Portrait painting", "Mixed media"],
     },
-    ...works.map((w) => ({
-      "@type": "VisualArtwork",
-      name: w.title,
-      url: `${site.url}/#${w.slug}`,
-      image: `${site.url}${w.views[0].src.src}`,
-      creator: { "@id": `${site.url}/#artist` },
-      ...(w.year ? { dateCreated: String(w.year) } : {}),
-      artMedium: w.medium,
-      artform: "Painting",
-      artworkSurface: "Canvas",
-      width: { "@type": "Distance", name: `${w.size.w} in` },
-      height: { "@type": "Distance", name: `${w.size.h} in` },
-      ...(w.price
-        ? {
-            offers: {
-              "@type": "Offer",
-              price: w.price,
-              priceCurrency: "USD",
-              availability: "https://schema.org/InStock",
-              url: `${site.url}/#${w.slug}`,
-            },
-          }
-        : {}),
-    })),
   ],
 };
 
@@ -120,7 +98,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        {children}
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <MobileCta />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

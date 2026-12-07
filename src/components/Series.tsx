@@ -1,5 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
+import { workHref } from "@/lib/links";
 import { series, works } from "@/content/works";
+import { ArtworkCard } from "./ArtworkCard";
 import { Reveal } from "./Reveal";
 import { MarkPattern } from "./MarkPattern";
 import detail from "@/assets/works/unspoken-2-detail.jpg";
@@ -8,7 +11,7 @@ import embraceProcess from "@/assets/works/embrace-1-process.jpg";
 export function UnspokenSeries() {
   const set = works.filter((w) => w.series === "unspoken");
   return (
-    <section id="series" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="unspoken" className="relative scroll-mt-20 overflow-hidden py-24 sm:py-32">
       <div className="container-x">
         <Reveal className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
           <div>
@@ -28,8 +31,8 @@ export function UnspokenSeries() {
       <div className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-6 sm:px-6 lg:px-10 xl:justify-center">
         {set.map((w, i) => (
           <Reveal key={w.slug} delay={i * 90} className="snap-start">
-            <a
-              href={`#${w.slug}`}
+            <Link
+              href={workHref(w.slug)}
               className="group relative block w-[72vw] max-w-[19rem] overflow-hidden rounded-sm p-4 pb-5 transition duration-500 hover:-translate-y-1.5 sm:w-[19rem]"
               style={{ background: w.ground, color: w.onGround }}
             >
@@ -49,7 +52,7 @@ export function UnspokenSeries() {
                   {w.size.w}×{w.size.h} in
                 </span>
               </p>
-            </a>
+            </Link>
           </Reveal>
         ))}
       </div>
@@ -107,6 +110,34 @@ export function MarkLanguage() {
             ))}
           </ul>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function KinshipSeries() {
+  const set = works.filter((w) => w.series === "kinship");
+  return (
+    <section id="kinship" className="scroll-mt-20 bg-canvas py-24 text-ink sm:py-32">
+      <div className="container-x">
+        <Reveal className="grid gap-8 lg:grid-cols-2 lg:items-end">
+          <div>
+            <p className="eyebrow text-berry">{series.kinship.kicker}</p>
+            <h2 className="mt-4 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.95]">
+              Kinship &amp; <em>Identity</em>
+            </h2>
+          </div>
+          <p className="max-w-md text-lg leading-relaxed text-ink/65 lg:justify-self-end">
+            {series.kinship.blurb}
+          </p>
+        </Reveal>
+        <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {set.map((w) => (
+            <li key={w.slug}>
+              <ArtworkCard work={w} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

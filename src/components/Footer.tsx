@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { joinCollectorsList, type FormState } from "@/app/actions";
 import { nav, site } from "@/content/site";
@@ -60,12 +61,11 @@ export function Footer() {
         </div>
 
         <div className="mt-20 flex flex-col gap-10 border-t border-white/10 pt-10 md:flex-row md:items-center md:justify-between">
-          <Logo />
+          <Link href="/" aria-label="Home"><Logo /></Link>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-canvas/65">
             {nav.map((n) => (
-              <a key={n.href} href={n.href} className="hover:text-canvas">{n.label}</a>
+              <Link key={n.href} href={n.href} className="hover:text-canvas">{n.label}</Link>
             ))}
-            <a href="#inquire" className="hover:text-canvas">Contact</a>
           </nav>
           <div className="flex gap-3">
             {[

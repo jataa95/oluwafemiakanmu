@@ -7,7 +7,7 @@ import portrait from "@/assets/about/portrait.jpg";
 
 export function About() {
   return (
-    <section id="about" className="relative py-24 sm:py-32">
+    <section id="about" className="relative pb-24 pt-32 sm:pb-32 sm:pt-40">
       {/* Intro: portrait + biography */}
       <div className="container-x grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <Reveal className="relative mx-auto w-full max-w-md lg:sticky lg:top-28 lg:max-w-none">
@@ -33,7 +33,7 @@ export function About() {
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label="A work in progress on the easel in the artist’s studio"
             />
           </div>
@@ -41,9 +41,9 @@ export function About() {
 
         <Reveal delay={100}>
           <p className="eyebrow text-sky-bright">About the artist</p>
-          <h2 className="mt-4 font-display text-[clamp(2.6rem,5.5vw,4.6rem)] leading-[0.95]">
+          <h1 className="mt-4 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.95]">
             Oluwafemi <em className="text-brush">Akanmu</em>
-          </h2>
+          </h1>
 
           <dl className="mt-8 grid gap-4 border-y border-white/10 py-6 sm:grid-cols-3">
             {facts.map((f) => (

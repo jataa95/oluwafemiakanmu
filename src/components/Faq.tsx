@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { Plus } from "./icons";
 
@@ -44,7 +45,7 @@ export function Faq() {
           <p className="mt-6 max-w-sm text-canvas/65">
             Can’t find your answer? Send a message and you’ll get a personal reply.
           </p>
-          <a href="#inquire" className="btn-ghost mt-8 text-canvas">Ask a question</a>
+          <Link href="/contact?topic=general" className="btn-ghost mt-8 text-canvas">Ask a question</Link>
         </Reveal>
 
         <Reveal delay={100} className="divide-y divide-white/10 border-y border-white/10">
