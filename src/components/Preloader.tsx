@@ -1,83 +1,48 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 import { PRELOADED_KEY } from "@/lib/preloader";
 import logo from "@/assets/logo.png";
 
-const MIN_MS = 1600; // never flash: let the intro breathe
-const MAX_MS = 5000; // never block: give up waiting after this
-const EXIT_MS = 1150; // curtain lift duration (incl. the trailing brush edge)
+/** Intro timeline (ms from the start of page load). The whole thing runs about 2 seconds. */
+const LEAVE_AT_MS = 1250; // ring has painted in, name has settled
+const EXIT_MS = 750; // curtain lifts
 
-const RADIUS = 62;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-
-type Phase = "loading" | "leaving" | "done";
+type Phase = "intro" | "leaving" | "done";
 
 /**
- * Full-screen intro shown on the first page load of a session.
- * Progress follows real loading (fonts, images, window load) with a minimum and a maximum
- * duration, then an ink curtain lifts with a brush-gradient edge to reveal the page.
+ * A short, quiet intro on the first page load of a session: the logo's ring paints in with the
+ * brush gradient, the name settles beneath it, then the ink curtain lifts to reveal the page.
  * An inline script in the layout sets html[data-preloaded] on repeat visits so it never shows.
  */
 export function Preloader() {
-  const [phase, setPhase] = useState<Phase>("loading");
-  const [progress, setProgress] = useState(0);
-  const shown = useRef(0);
+  const [phase, setPhase] = useState<Phase>("intro");
 
   useEffect(() => {
     const root = document.documentElement;
-    let raf = 0;
     const timers: number[] = [];
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
 
-    // Repeat visit within the session: CSS already hides it, just unmount.
     if (root.hasAttribute("data-preloaded")) {
-      raf = requestAnimationFrame(() => setPhase("done"));
-      return () => cancelAnimationFrame(raf);
+      // Repeat visit: CSS already hides it; just unmount.
+      later(() => setPhase("done"), 0);
+    } else {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      later(() => {
+        setPhase("leaving");
+        root.removeAttribute("data-loading");
+        try {
+          sessionStorage.setItem(PRELOADED_KEY, "1");
+        } catch {}
+        later(() => setPhase("done"), reduced ? 50 : EXIT_MS);
+        // Timed from navigation start (the CSS intro starts at first paint), so slower
+        // hydration doesn't stretch the intro; always show at least a short beat.
+      }, Math.max(reduced ? 150 : 350, (reduced ? 400 : LEAVE_AT_MS) - performance.now()));
     }
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const start = performance.now();
-    let ready = false;
-
-    const wait = (ms: number) => new Promise<void>((r) => timers.push(window.setTimeout(r, ms)));
-    const windowLoaded = new Promise<void>((r) =>
-      document.readyState === "complete" ? r() : window.addEventListener("load", () => r(), { once: true }),
-    );
-    Promise.race([
-      Promise.all([document.fonts?.ready ?? Promise.resolve(), windowLoaded, wait(reduced ? 300 : MIN_MS)]),
-      wait(MAX_MS),
-    ]).then(() => {
-      ready = true;
-    });
-
-    const finish = () => {
-      setPhase("leaving");
-      root.removeAttribute("data-loading");
-      try {
-        sessionStorage.setItem(PRELOADED_KEY, "1");
-      } catch {}
-      timers.push(window.setTimeout(() => setPhase("done"), reduced ? 50 : EXIT_MS));
-    };
-
-    const tick = (now: number) => {
-      // Ease toward ~90% while loading (slowing as it approaches), then run to 100 once ready.
-      const elapsed = now - start;
-      const target = ready ? 100 : 90 * (1 - Math.exp(-elapsed / 900));
-      const next = shown.current + (target - shown.current) * (ready ? 0.14 : 0.08);
-      shown.current = ready && 100 - next < 0.5 ? 100 : next;
-      setProgress(shown.current);
-      if (shown.current >= 100) {
-        timers.push(window.setTimeout(finish, reduced ? 0 : 280));
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-
     return () => {
-      cancelAnimationFrame(raf);
       timers.forEach(clearTimeout);
       root.removeAttribute("data-loading");
     };
@@ -85,29 +50,14 @@ export function Preloader() {
 
   if (phase === "done") return null;
 
-  const pct = Math.round(progress);
-  const letters = Array.from(site.name);
-
   return (
-    <div
-      className="preloader fixed inset-0 z-[200]"
-      data-phase={phase}
-      role="status"
-      aria-live="polite"
-      aria-label={phase === "loading" ? `Loading ${pct}%` : "Loaded"}
-    >
-      {/* Trailing brush-gradient edge, revealed as the ink curtain lifts */}
+    <div className="preloader fixed inset-0 z-[200]" data-phase={phase} role="status" aria-label={`${site.name}, loading`}>
       <div aria-hidden className="preloader-edge absolute inset-0 bg-brush" />
-
-      <div className="preloader-panel grain absolute inset-0 overflow-hidden bg-ink">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-40 top-1/4 size-[32rem] rounded-full bg-sky/15 blur-[120px]" />
-          <div className="absolute -right-32 bottom-0 size-[30rem] rounded-full bg-berry/15 blur-[120px]" />
-        </div>
+      <div className="preloader-panel absolute inset-0 overflow-hidden bg-ink">
+        <div aria-hidden className="absolute left-1/2 top-1/2 size-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(49,153,197,0.14),rgba(194,40,90,0.08)_45%,transparent_70%)]" />
 
         <div className="preloader-content relative flex h-full flex-col items-center justify-center px-6">
-          {/* Logo inside a ring that paints in with progress */}
-          <div className="preloader-mark relative grid size-[9.5rem] place-items-center">
+          <div className="relative grid size-32 place-items-center">
             <svg viewBox="0 0 140 140" className="absolute inset-0 size-full -rotate-90" aria-hidden>
               <defs>
                 <linearGradient id="preloader-brush" x1="0" y1="0" x2="1" y2="1">
@@ -116,70 +66,26 @@ export function Preloader() {
                   <stop offset="100%" stopColor="#c2285a" />
                 </linearGradient>
               </defs>
-              <circle cx="70" cy="70" r={RADIUS} fill="none" stroke="rgba(238,234,217,0.08)" strokeWidth="1.5" />
+              <circle cx="70" cy="70" r="66" fill="none" stroke="rgba(238,234,217,0.07)" strokeWidth="1" />
               <circle
+                className="preloader-ring"
                 cx="70"
                 cy="70"
-                r={RADIUS}
+                r="66"
                 fill="none"
                 stroke="url(#preloader-brush)"
-                strokeWidth="2.5"
+                strokeWidth="2"
                 strokeLinecap="round"
-                strokeDasharray={CIRCUMFERENCE}
-                strokeDashoffset={CIRCUMFERENCE * (1 - progress / 100)}
+                pathLength={1}
               />
             </svg>
-            <Image
-              src={logo}
-              alt=""
-              width={88}
-              height={88}
-              preload
-              className="rounded-full ring-1 ring-white/10"
-            />
+            <Image src={logo} alt="" width={84} height={84} preload className="preloader-logo rounded-full" />
           </div>
 
-          {/* Name rises in letter by letter */}
-          <p className="mt-10 overflow-hidden pb-2 text-center font-display text-[clamp(2.2rem,6vw,3.8rem)] leading-none tracking-[-0.01em]">
-            <span className="sr-only">{site.name}</span>
-            <span aria-hidden>
-              {letters.map((ch, i) => (
-                <span
-                  key={i}
-                  className="preloader-letter inline-block"
-                  style={{ animationDelay: `${250 + i * 38}ms` }}
-                >
-                  {ch === " " ? " " : ch}
-                </span>
-              ))}
-            </span>
+          <p className="preloader-name mt-8 font-display text-[clamp(1.9rem,5vw,2.8rem)] leading-none tracking-[-0.01em]">
+            Oluwafemi <em className="text-brush">Akanmu</em>
           </p>
-          <p
-            className="preloader-sub eyebrow mt-5 flex items-center gap-3 text-canvas/55"
-            style={{ animationDelay: `${300 + letters.length * 38}ms` }}
-          >
-            <span className="h-px w-6 bg-brush" />
-            {site.role}
-            <span className="h-px w-6 bg-brush" />
-          </p>
-        </div>
-
-        {/* Counter and caption */}
-        <div className="preloader-content absolute inset-x-0 bottom-0">
-          <div className="container-x flex items-end justify-between gap-6 pb-7 sm:pb-9">
-            <span aria-hidden className="font-display text-[clamp(3.5rem,9vw,6.5rem)] leading-[0.8] tabular-nums text-canvas">
-              {String(pct).padStart(3, "0")}
-            </span>
-            <span className="max-w-[12rem] pb-1 text-right text-xs uppercase leading-relaxed tracking-[0.2em] text-canvas/45">
-              Preparing the studio
-            </span>
-          </div>
-          <div className="h-[2px] w-full bg-white/5">
-            <div
-              className="h-full origin-left bg-brush"
-              style={{ transform: `scaleX(${progress / 100})` }}
-            />
-          </div>
+          <span aria-hidden className="preloader-line mt-5 block h-px w-16 bg-brush" />
         </div>
       </div>
     </div>

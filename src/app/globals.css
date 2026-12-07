@@ -335,7 +335,7 @@ html[data-loading] .stroke-under::after {
 }
 /* Failsafe: if scripts never run, get out of the way */
 .preloader {
-  animation: preloader-failsafe 0.6s 7s forwards;
+  animation: preloader-failsafe 0.4s 4s forwards;
 }
 @keyframes preloader-failsafe {
   to {
@@ -344,43 +344,57 @@ html[data-loading] .stroke-under::after {
     pointer-events: none;
   }
 }
-.preloader-letter {
-  animation: preloader-rise 1s var(--ease-out-expo) both;
+/* Intro: ring paints in, logo and name settle, a short brush line draws under the name */
+.preloader-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: preloader-draw 0.95s 0.05s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
-.preloader-sub {
-  animation: fade-up 0.9s var(--ease-out-expo) both;
+.preloader-logo {
+  animation: preloader-settle 0.9s var(--ease-out-expo) both;
 }
-.preloader-mark {
-  animation: preloader-mark-in 1.2s var(--ease-out-expo) both;
+.preloader-name {
+  animation: preloader-settle 0.9s 0.25s var(--ease-out-expo) both;
 }
-@keyframes preloader-rise {
+.preloader-line {
+  transform-origin: center;
+  animation: preloader-line 0.7s 0.45s var(--ease-out-expo) both;
+}
+@keyframes preloader-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes preloader-settle {
   from {
-    transform: translateY(110%) rotate(4deg);
     opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    filter: blur(6px);
   }
   to {
-    transform: none;
     opacity: 1;
+    transform: none;
+    filter: none;
   }
 }
-@keyframes preloader-mark-in {
+@keyframes preloader-line {
   from {
-    transform: scale(0.82);
-    opacity: 0;
+    transform: scaleX(0);
   }
   to {
-    transform: none;
-    opacity: 1;
+    transform: scaleX(1);
   }
 }
-/* Exit: the ink curtain lifts, the brush edge trails just behind it */
+/* Exit: the content lifts away, then the ink curtain rises with the brush edge just behind */
 .preloader-panel,
-.preloader-edge,
-.preloader-content {
-  transition: transform 1s var(--ease-out-expo), opacity 0.5s ease;
+.preloader-edge {
+  transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .preloader-edge {
-  transition-delay: 0.12s;
+  transition-delay: 0.06s;
+}
+.preloader-content {
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.35s ease;
 }
 .preloader[data-phase="leaving"] {
   pointer-events: none;
@@ -390,6 +404,6 @@ html[data-loading] .stroke-under::after {
   transform: translateY(-101%);
 }
 .preloader[data-phase="leaving"] .preloader-content {
-  transform: translateY(-40px);
+  transform: translateY(-24px);
   opacity: 0;
 }
