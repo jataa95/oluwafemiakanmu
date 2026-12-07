@@ -9,7 +9,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://oluwafemiakanmu.vercel.app",
   tagline: "Exploring African culture & identity",
   description:
-    "Original charcoal and acrylic portraits by Nigerian contemporary mixed-media artist Oluwafemi Akanmu. Exhibited internationally, collected worldwide. Inquire to collect.",
+    "Original mixed-media portraits by Nigerian artist Oluwafemi Akanmu, celebrating African culture, family and the dignity of Black identity. Exhibited in Nigeria and abroad. Originals and fine art prints.",
   links: {
     instagram: "https://www.instagram.com/oluwafemi_akanmu/",
     instagramDm: "https://ig.me/m/oluwafemi_akanmu",

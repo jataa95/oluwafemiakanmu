@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { formatSize, series, statusLabel, works, type Artwork, type SeriesId } from "@/content/works";
+import { formatPrice, formatSize, series, statusLabel, works, type Artwork, type SeriesId } from "@/content/works";
+import { site } from "@/content/site";
 import { requestInquiry } from "@/lib/inquire";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Close } from "./icons";
 
@@ -12,6 +13,7 @@ const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "All works" },
   { id: "unspoken", label: series.unspoken.title },
   { id: "embrace", label: series.embrace.title },
+  { id: "kinship", label: series.kinship.title },
   { id: "archive", label: series.archive.title },
 ];
 
@@ -79,7 +81,7 @@ export function WorksGallery() {
           </li>
         ))}
         {filter === "all" && (
-          <li className="animate-fade-up sm:col-span-2 lg:col-span-2" style={{ animationDelay: `${list.length * 70}ms` }}>
+          <li className="animate-fade-up sm:col-span-2 lg:col-span-3" style={{ animationDelay: `${list.length * 70}ms` }}>
             <CommissionTile />
           </li>
         )}
@@ -145,7 +147,7 @@ function ArtworkCard({ work, onOpen }: { work: Artwork; onOpen: () => void }) {
           )}
         </div>
         <span className="absolute left-3 top-3 rounded-full bg-paper/90 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink backdrop-blur">
-          {statusLabel[work.status]}
+          {work.kind === "print" ? "Fine art print" : statusLabel[work.status]}
         </span>
         <span className="absolute bottom-3 right-3 grid size-11 translate-y-2 place-items-center rounded-full bg-ink text-canvas opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100">
           <ArrowUpRight />
@@ -156,9 +158,13 @@ function ArtworkCard({ work, onOpen }: { work: Artwork; onOpen: () => void }) {
         <div>
           <h3 className="font-display text-[1.65rem] leading-tight text-ink">{work.title}</h3>
           <p className="mt-1.5 text-sm text-ink/60">
-            {work.medium} · {work.year}
+            {work.medium}
+            {work.year ? ` · ${work.year}` : ""}
           </p>
           <p className="text-sm text-ink/60">{formatSize(work)}</p>
+          {formatPrice(work) && (
+            <p className="mt-2 text-base font-semibold text-ink">{formatPrice(work)}</p>
+          )}
         </div>
         <span
           aria-hidden
@@ -291,12 +297,26 @@ function Lightbox({ index, onIndex }: { index: number | null; onIndex: (i: numbe
               <dd>{work.medium}</dd>
               <dt className="text-canvas/50">Size</dt>
               <dd>{formatSize(work)}</dd>
-              <dt className="text-canvas/50">Year</dt>
-              <dd>{work.year}</dd>
-              <dt className="text-canvas/50">Signed</dt>
-              <dd>Signed by the artist, front</dd>
+              {work.year && (
+                <>
+                  <dt className="text-canvas/50">Year</dt>
+                  <dd>{work.year}</dd>
+                </>
+              )}
+              {work.kind !== "print" && (
+                <>
+                  <dt className="text-canvas/50">Edition</dt>
+                  <dd>One of a kind, signed by the artist</dd>
+                </>
+              )}
               <dt className="text-canvas/50">Shipping</dt>
               <dd>Rolled in a protective tube, worldwide</dd>
+              {formatPrice(work) && (
+                <>
+                  <dt className="text-canvas/50">Price</dt>
+                  <dd className="font-semibold text-canvas">{formatPrice(work)}</dd>
+                </>
+              )}
             </dl>
             <button
               type="button"
@@ -309,8 +329,18 @@ function Lightbox({ index, onIndex }: { index: number | null; onIndex: (i: numbe
             >
               Inquire about this work
             </button>
-            <p className="mt-3 text-center text-xs text-canvas/50">
-              Get price, availability and a shipping quote by reply.
+            <a
+              href={site.links.saatchi}
+              target="_blank"
+              rel="noopener"
+              className="btn-ghost mt-3 w-full text-canvas"
+            >
+              {work.kind === "print" ? "Order a print on Saatchi Art" : "Buy on Saatchi Art"}
+              <ArrowUpRight className="opacity-60" />
+            </a>
+            <p className="mt-3 text-center text-xs leading-relaxed text-canvas/50">
+              Inquire direct for availability, framing and a shipping quote, or check out
+              securely on Saatchi Art with shipping included and 14-day returns.
             </p>
           </aside>
 

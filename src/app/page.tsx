@@ -31,8 +31,8 @@ export default function Home() {
                 </h2>
               </div>
               <p className="max-w-md text-lg leading-relaxed text-ink/65">
-                {works.length} original paintings on canvas. Tap any work for close-ups and
-                in-room views, then inquire for price and a shipping quote.
+                {works.filter((w) => w.kind !== "print").length} original paintings on canvas.
+                Tap any work for close-ups and in-room views, then collect direct or on Saatchi Art.
               </p>
             </Reveal>
             <WorksGallery />

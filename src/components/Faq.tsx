@@ -4,11 +4,11 @@ import { Plus } from "./icons";
 const faqs = [
   {
     q: "Are these original paintings?",
-    a: "Yes. Every work listed is an original, one-of-one painting on canvas, hand-painted and signed by Oluwafemi Akanmu.",
+    a: "Yes. Every painting listed is an original, one-of-one work on canvas, hand-painted and signed by Oluwafemi Akanmu. Works marked “Fine art print” are archival prints of an original.",
   },
   {
-    q: "How do I find out the price?",
-    a: "Use the inquiry form and choose the work you’re interested in. You’ll receive the price, current availability, additional photos and a shipping quote for your location.",
+    q: "How much are the paintings, and how do I buy one?",
+    a: "Prices are shown on each work. You can check out securely on Saatchi Art, where shipping is included and returns are free for 14 days, or inquire direct for availability, extra photos, framing and a shipping quote for your location.",
   },
   {
     q: "Do you ship internationally?",
@@ -17,6 +17,10 @@ const faqs = [
   {
     q: "Will the painting arrive stretched or framed?",
     a: "Works ship rolled, ready to be stretched and framed by a local framer. If you’d prefer a stretched or framed piece, mention it in your inquiry and we’ll discuss options.",
+  },
+  {
+    q: "Are prints available?",
+    a: "Yes, selected works are available as archival-grade, fade-resistant fine art prints on canvas through Saatchi Art, with frame and canvas-wrap options.",
   },
   {
     q: "Do you accept commissions?",

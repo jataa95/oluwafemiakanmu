@@ -17,7 +17,8 @@ Open http://localhost:3000.
 | What | Where |
 | --- | --- |
 | Name, bio links, socials, contact email | `src/content/site.ts` |
-| Artworks (titles, sizes, medium, status, images) | `src/content/works.ts` |
+| Artworks (titles, sizes, medium, price, status, images) | `src/content/works.ts` |
+| Biography, artist statement, education, exhibitions | `src/content/about.ts` |
 | Artwork images | `src/assets/works/` (statically imported, auto-optimised) |
 | Studio video | `public/media/studio.mp4` |
 | Section copy | `src/components/*` |

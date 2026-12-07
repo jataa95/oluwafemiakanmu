@@ -44,7 +44,7 @@ export function UnspokenSeries() {
                 />
               </div>
               <p className="mt-4 font-display text-2xl">
-                {["I", "II", "III", "IV"][i]}
+                {w.title.split(" ").pop()}
                 <span className="ml-2 align-middle text-xs font-sans font-semibold uppercase tracking-[0.18em] opacity-70">
                   {w.size.w}×{w.size.h} in
                 </span>

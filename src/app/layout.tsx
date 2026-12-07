@@ -36,6 +36,8 @@ export const metadata: Metadata = {
     "buy African art",
     "The Beauty of Unspoken Things",
     "The Embrace",
+    "Ogbomoso artist",
+    "Saatchi Art",
   ],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
@@ -73,6 +75,9 @@ const jsonLd = {
       nationality: "Nigerian",
       url: site.url,
       sameAs: [site.links.instagram, site.links.threads, site.links.saatchi],
+      birthDate: "1994",
+      birthPlace: "Ogbomoso, Oyo State, Nigeria",
+      alumniOf: "Emmanuel Alayande College of Education",
       knowsAbout: ["Contemporary African art", "Portrait painting", "Mixed media"],
     },
     ...works.map((w) => ({
@@ -81,12 +86,23 @@ const jsonLd = {
       url: `${site.url}/#${w.slug}`,
       image: `${site.url}${w.views[0].src.src}`,
       creator: { "@id": `${site.url}/#artist` },
-      dateCreated: String(w.year),
+      ...(w.year ? { dateCreated: String(w.year) } : {}),
       artMedium: w.medium,
       artform: "Painting",
       artworkSurface: "Canvas",
       width: { "@type": "Distance", name: `${w.size.w} in` },
       height: { "@type": "Distance", name: `${w.size.h} in` },
+      ...(w.price
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: w.price,
+              priceCurrency: "USD",
+              availability: "https://schema.org/InStock",
+              url: `${site.url}/#${w.slug}`,
+            },
+          }
+        : {}),
     })),
   ],
 };
