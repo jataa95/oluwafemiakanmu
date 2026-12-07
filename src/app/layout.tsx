@@ -5,6 +5,8 @@ import { site } from "@/content/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileCta } from "@/components/MobileCta";
+import { Preloader } from "@/components/Preloader";
+import { PRELOADED_KEY } from "@/lib/preloader";
 
 const display = Instrument_Serif({
   variable: "--font-instrument",
@@ -90,7 +92,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${display.variable} ${sans.variable} h-full antialiased`}
+      // The inline script below sets data-loading / data-preloaded before hydration
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var d=document.documentElement;sessionStorage.getItem(${JSON.stringify(PRELOADED_KEY)})?d.setAttribute("data-preloaded",""):d.setAttribute("data-loading","")}catch(e){document.documentElement.setAttribute("data-preloaded","")}`,
+          }}
+        />
+        <noscript>
+          <style>{".preloader{display:none}"}</style>
+        </noscript>
+      </head>
       <body className="min-h-full bg-ink text-canvas">
         <a
           href="#main"
@@ -98,6 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <Preloader />
         <Header />
         <main id="main">{children}</main>
         <Footer />

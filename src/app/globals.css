@@ -318,3 +318,78 @@ details > summary::-webkit-details-marker {
     transform: none;
   }
 }
+
+/* ---------- Preloader ---------- */
+/* Repeat visits in the same session: an inline script sets html[data-preloaded] before paint */
+html[data-preloaded] .preloader {
+  display: none;
+}
+/* While the intro plays: lock scroll and hold the page's entrance animations until the reveal */
+html[data-loading] {
+  overflow: hidden;
+}
+html[data-loading] .animate-fade-up,
+html[data-loading] .animate-float,
+html[data-loading] .stroke-under::after {
+  animation-play-state: paused;
+}
+/* Failsafe: if scripts never run, get out of the way */
+.preloader {
+  animation: preloader-failsafe 0.6s 7s forwards;
+}
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+.preloader-letter {
+  animation: preloader-rise 1s var(--ease-out-expo) both;
+}
+.preloader-sub {
+  animation: fade-up 0.9s var(--ease-out-expo) both;
+}
+.preloader-mark {
+  animation: preloader-mark-in 1.2s var(--ease-out-expo) both;
+}
+@keyframes preloader-rise {
+  from {
+    transform: translateY(110%) rotate(4deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes preloader-mark-in {
+  from {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+/* Exit: the ink curtain lifts, the brush edge trails just behind it */
+.preloader-panel,
+.preloader-edge,
+.preloader-content {
+  transition: transform 1s var(--ease-out-expo), opacity 0.5s ease;
+}
+.preloader-edge {
+  transition-delay: 0.12s;
+}
+.preloader[data-phase="leaving"] {
+  pointer-events: none;
+}
+.preloader[data-phase="leaving"] .preloader-panel,
+.preloader[data-phase="leaving"] .preloader-edge {
+  transform: translateY(-101%);
+}
+.preloader[data-phase="leaving"] .preloader-content {
+  transform: translateY(-40px);
+  opacity: 0;
+}
